@@ -1,20 +1,20 @@
-﻿# Loopback Hunter
+# Loopback Hunter
 
 **Can a website reach software running on your PC?**
 
 Desktop apps, VPNs, password managers, crypto wallets, developer tools and
 endpoint agents often run a small HTTP or WebSocket server on `127.0.0.1`.
 Developers assume *"only local software can reach it, so it needs no
-authentication."* But the victim's **browser** can reach it too â€” and a
+authentication."* But the victim's **browser** can reach it too - and a
 malicious website runs in that browser.
 
 Loopback Hunter finds those local services, tests whether a website can read
 or change their data, and generates a working browser proof-of-concept.
 
 ```
-Attacker website â”€â”€fetch/WebSocketâ”€â”€â–¶ Browser â”€â”€â–¶ 127.0.0.1:8765 (local agent)
-        â–²                                                    â”‚
-        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ reads data / flips settings â—€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+Attacker website --fetch/WebSocket--> Browser --> 127.0.0.1:8765 (local agent)
+        ^                                                    |
+        +------------ reads data / flips settings <----------+
 ```
 
 No AI, no API key, no dependencies. Pure Python 3.10+ standard library,
@@ -27,7 +27,7 @@ toolkits attack LAN services from the browser. What I could not find was one
 maintained tool that does the **full local workflow**:
 
 1. **Discover** loopback listeners and map them to processes
-2. **Test** browser reachability â€” CORS/Origin, Private Network Access
+2. **Test** browser reachability - CORS/Origin, Private Network Access
    preflight, Host validation (rebinding), simple-request CSRF, WebSocket Origin
 3. **Prove it** with a generated browser PoC page
 4. **Prevent regressions** with a CI baseline diff for vendors shipping agents
@@ -42,13 +42,13 @@ git clone https://github.com/VishnuH28/Loopback-Hunter.git
 cd loopback-hunter
 ```
 
-**Terminal 1** â€” start the deliberately vulnerable local agent:
+**Terminal 1** - start the deliberately vulnerable local agent:
 
 ```bash
 python -m loopback_hunter lab vuln --port 8765
 ```
 
-**Terminal 2** â€” hunt it:
+**Terminal 2** - hunt it:
 
 ```bash
 python -m loopback_hunter scan http://127.0.0.1:8765 --active --poc poc.html
@@ -57,7 +57,7 @@ python -m loopback_hunter scan http://127.0.0.1:8765 --active --poc poc.html
 You should see findings like:
 
 ```
-Loopback Hunter â€” http://127.0.0.1:8765
+Loopback Hunter - http://127.0.0.1:8765
 Risk score: 100/100   Max severity: critical
 
 [VULN] unauthenticated-sensitive-data (high) /api/status
@@ -69,7 +69,7 @@ Risk score: 100/100   Max severity: critical
 [VULN] websocket-origin (high) /ws
 ```
 
-Then serve the PoC from a *different* origin and open it â€” a "website"
+Then serve the PoC from a *different* origin and open it - a "website"
 reading and changing data in software on your PC:
 
 ```bash
@@ -85,7 +85,7 @@ python -m loopback_hunter scan http://127.0.0.1:8766 --active
 ```
 
 > Windows note: if `python` opens the Microsoft Store, use `py` instead
-> (`py -m loopback_hunter ...`). Everything runs as-is on a normal laptop â€”
+> (`py -m loopback_hunter ...`). Everything runs as-is on a normal laptop -
 > no admin rights, no installs.
 
 ## Real usage
@@ -119,7 +119,7 @@ python -m loopback_hunter scan http://127.0.0.1:8765 --active \
 
 Default mode never changes state: GET/OPTIONS probes and a WebSocket
 handshake only. `--active` additionally sends unauthenticated
-`text/plain` POSTs to common state-changing paths â€” because `text/plain`
+`text/plain` POSTs to common state-changing paths - because `text/plain`
 is a CORS *simple request*, no preflight is sent, so any website can fire
 one. Only use `--active` on systems you own or are authorised to test;
 a POST that flips a setting in a real agent is a real change.
@@ -134,7 +134,7 @@ python -m loopback_hunter scan http://127.0.0.1:8765 --baseline baseline.json
 ```
 
 Exit code is `1` when a vulnerable finding at or above `--fail-on`
-(default `high`) is present, `0` otherwise â€” drop it straight into CI.
+(default `high`) is present, `0` otherwise - drop it straight into CI.
 
 ## What it checks
 
@@ -142,15 +142,15 @@ Exit code is `1` when a vulnerable finding at or above `--fail-on`
 |---|---|
 | `unauthenticated-sensitive-data` | Does a GET with no credentials return keys/tokens/account flags? (values are redacted from reports) |
 | `cross-origin-read` | Does it reflect a foreign `Origin` in `Access-Control-Allow-Origin`, letting any site read responses? |
-| `private-network-access` | Does it send `Access-Control-Allow-Private-Network: true`, opting out of Chrome's publicâ†’loopback protection? |
-| `foreign-host-accepted` | Does it accept a foreign `Host` header â€” the DNS-rebinding precondition? |
+| `private-network-access` | Does it send `Access-Control-Allow-Private-Network: true`, opting out of Chrome's public->loopback protection? |
+| `foreign-host-accepted` | Does it accept a foreign `Host` header - the DNS-rebinding precondition? |
 | `dns-rebinding-risk` | Foreign Host **and** unauthenticated data together: the two halves of a rebinding attack |
 | `simple-request-state-change` | (`--active`) Does an unauthenticated `text/plain` POST change state with no preflight? |
 | `websocket-origin` | Does the WebSocket handshake accept a foreign `Origin`? (WebSockets have no CORS) |
 
 Plus listener discovery with process mapping (Linux `/proc`, Windows
 `netstat`/`tasklist`, macOS `lsof`) and a warning for services binding
-`0.0.0.0` â€” reachable from your whole LAN, not just your PC.
+`0.0.0.0` - reachable from your whole LAN, not just your PC.
 
 Honest limits: checks report *which browser path* looks viable instead of
 claiming every open loopback port is exploitable. Chrome's Private Network
@@ -161,13 +161,13 @@ browser trust boundary, not PKI.
 
 ## How to fix a vulnerable local service
 
-The `lab fixed` agent implements all of this â€” read
+The `lab fixed` agent implements all of this - read
 [`loopback_hunter/lab.py`](loopback_hunter/lab.py):
 
 1. **Per-install secret token** on every endpoint, sent in a custom header
    (a custom header forces a CORS preflight that you control).
-2. **Host allowlist** â€” reject anything that is not `127.0.0.1`/`localhost`/`[::1]`.
-3. **No CORS reflection** â€” allowlist only your own app origin, or send no
+2. **Host allowlist** - reject anything that is not `127.0.0.1`/`localhost`/`[::1]`.
+3. **No CORS reflection** - allowlist only your own app origin, or send no
    CORS headers. Never send `Access-Control-Allow-Private-Network: true`
    to unauthenticated callers.
 4. **Origin check on WebSocket handshakes**, plus the same token.
@@ -205,11 +205,10 @@ you can learn the technique without touching anyone else's software.
 
 ## License
 
-MIT â€” see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ---
 
 Built by **Vishnu**, a penetration tester working on Web/API, mobile and
-thick-client security. Companion project: **VaultTamper** â€” proving that
+thick-client security. Companion project: **VaultTamper** - proving that
 "encrypted" local app data can be modified and the app will accept it.
-

@@ -9,17 +9,17 @@ JavaScript that can attempt connections to loopback.
 
 ## Attack paths
 
-1. **Cross-origin read** — the agent reflects `Origin` in
+1. **Cross-origin read** - the agent reflects `Origin` in
    `Access-Control-Allow-Origin`, so attacker JS can read responses.
-2. **Simple-request CSRF** — a `text/plain` POST needs no CORS preflight,
+2. **Simple-request CSRF** - a `text/plain` POST needs no CORS preflight,
    so state-changing endpoints without a token can be fired blind.
-3. **WebSocket channel** — WebSockets are not governed by CORS; without an
+3. **WebSocket channel** - WebSockets are not governed by CORS; without an
    Origin check any site gets a live bidirectional channel.
-4. **DNS rebinding** — the attacker's domain first resolves publicly, then
+4. **DNS rebinding** - the attacker's domain first resolves publicly, then
    re-resolves to `127.0.0.1`. If the agent accepts the foreign `Host`,
    the browser treats the agent as same-origin with the attacker site.
-5. **Private Network Access opt-in** — Chrome increasingly blocks
-   public→loopback requests, but a service that answers the PNA preflight
+5. **Private Network Access opt-in** - Chrome increasingly blocks
+   public->loopback requests, but a service that answers the PNA preflight
    with `Access-Control-Allow-Private-Network: true` removes that shield.
 
 ## What Loopback Hunter does not claim

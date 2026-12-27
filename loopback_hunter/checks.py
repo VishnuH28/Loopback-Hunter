@@ -123,8 +123,8 @@ def scan_target(base: str, active: bool = False, timeout: float = 3.0,
             "vulnerable", "high" if strong else "medium", base, endpoint=path,
             evidence=f"GET {path} -> 200 with no credentials; body contains: "
                      f"{', '.join(labels)} (values redacted from this report)",
-            impact="Any local process — and, combined with the checks below, a "
-                   "website in the victim's browser — can read this data.",
+            impact="Any local process - and, combined with the checks below, a "
+                   "website in the victim's browser - can read this data.",
             remediation="Require a per-install secret token (sent in a custom header) "
                         "on every endpoint, including status/health.",
             cwe="CWE-306"))

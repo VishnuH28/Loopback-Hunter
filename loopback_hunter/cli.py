@@ -71,7 +71,7 @@ def cmd_discover(args: argparse.Namespace) -> int:
                   f"{str(item.pid or '?'):<8} {item.process}")
         exposed = [i for i in listeners if i.bind_scope == "all-interfaces"]
         if exposed:
-            print(f"\nWarning: {len(exposed)} service(s) bind all interfaces — "
+            print(f"\nWarning: {len(exposed)} service(s) bind all interfaces - "
                   "reachable from your LAN, not just this PC.")
     if not args.scan:
         return 0

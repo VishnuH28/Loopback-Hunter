@@ -2,8 +2,8 @@
 
 Serve the generated file from any *other* origin (for example
 `python -m http.server 9000` in a different folder, or your own test domain)
-and open it. If the local service is vulnerable, the page — running as a
-"website" — reads its data and, on button click, fires the state-changing
+and open it. If the local service is vulnerable, the page - running as a
+"website" - reads its data and, on button click, fires the state-changing
 simple-request POST.
 """
 from __future__ import annotations
@@ -19,10 +19,10 @@ button{padding:.6rem 1rem;font-size:1rem;cursor:pointer}</style></head>
 <body>
 <h1>Can this page reach software on your PC?</h1>
 <p>This page is running on <b id="origin"></b>. It is about to talk to
-<code>__BASE__</code> — a service on your own machine.</p>
+<code>__BASE__</code> - a service on your own machine.</p>
 <button id="read">1. Read local data</button>
 <button id="write">2. Change local state (simple-request POST)</button>
-<pre id="out">Waiting…</pre>
+<pre id="out">Waiting...</pre>
 <script>
 const base = __BASE_JSON__;
 document.getElementById('origin').textContent = location.origin;

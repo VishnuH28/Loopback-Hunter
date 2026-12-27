@@ -40,7 +40,7 @@ def request(
     """One HTTP request with full control over Host/Origin.
 
     http.client is used instead of urllib so a foreign Host header is sent
-    exactly as supplied — that header is the DNS-rebinding test.
+    exactly as supplied - that header is the DNS-rebinding test.
     """
     parsed = urlparse(normalize_base(base))
     host = parsed.hostname or "127.0.0.1"
