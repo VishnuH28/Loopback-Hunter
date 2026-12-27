@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopback-hunter"
+version = "1.0.0"
+description = "Can a website reach software running on your PC? Audit loopback HTTP/WebSocket services for browser-reachable flaws."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vishnu" }]
+keywords = ["security", "penetration-testing", "loopback", "cors", "dns-rebinding", "websocket", "thick-client"]
+classifiers = [
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+loopback-hunter = "loopback_hunter.cli:main"
+
+[tool.setuptools]
+packages = ["loopback_hunter"]
