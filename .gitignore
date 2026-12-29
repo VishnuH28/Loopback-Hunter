@@ -6,6 +6,6 @@ dist/
 .venv/
 venv/
 poc.html
-report.*
+/report.json
 baseline.json
 .DS_Store
